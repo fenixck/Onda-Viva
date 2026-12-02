@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>Bitácora de Relevos</title>
+</head>
+
+<body>
+
+
+    <div class="contenedor">
+
+        <header>
+
+            <div class="logo">
+
+                <h2 id="subtitulo" class="titulo-emisora">
+                    <span class="hover-text">Onda Viva</span>
+                        <i class="fa-solid fa-tower-broadcast"></i>
+                </h2>
+
+                <h4 id="mensaje2">
+                    <span class="hover-text">
+                        La radio que te acompaña
+                    </span>
+                </h4>
+
+            </div>
+
+            <div class="centro">
+
+                <h1 id="titulo" class="titulo-bitacora">
+                    <span class="hover-text">Bitácora de Relevos</span>
+                        <i class="fa-solid fa-radio"></i>
+                </h1>
+
+                <h4 id="mensaje">
+                    <span class="hover-text">
+                        Juntos hacemos que la radio nunca se detenga
+                    </span>
+                </h4>
+
+            </div>
+
+        </header>
+
+        <div class="principal">
+
+            <aside class="sidebar">
+
+                <button onclick="mostrarSeccion('inicio', this)" class="activo">
+                    <i class="fa-solid fa-house"></i>
+                    Inicio
+                </button>
+
+                <button onclick="mostrarSeccion('registro', this)">
+                    <i class="fa-solid fa-circle-plus"></i>
+                    Registrar relevo
+                </button>
+
+                <button onclick="mostrarSeccion('calendario', this)">
+                    <i class="fa-solid fa-calendar"></i>
+                    Calendario
+                </button>
+
+                <button onclick="mostrarSeccion('presentadores', this)">
+                    <i class="fa-solid fa-microphone"></i>
+                    Presentadores
+                </button>
+
+                <button onclick="mostrarSeccion('estadisticas', this)">
+                    <i class="fa-solid fa-chart-column"></i>
+                    Estadísticas
+                </button>
+
+                <button onclick="mostrarSeccion('reportes', this)">
+                    <i class="fa-solid fa-file-lines"></i>
+                        Reportes
+                </button>
+
+                <button onclick="mostrarSeccion('configuracion', this)">
+                    <i class="fa-solid fa-gear"></i>
+                        Configuración
+                </button>
+
+                <div class="decoracion-sidebar">
+                    <i class="fa-solid fa-headphones"></i>
+                    <div class="ondas-radio">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    </div>
+                    <p>EN SINTONÍA</p>
+                    <small>ONDA VIVA</small>
+                </div>
+
+            </aside>
+
+            <main class="contenido">
+
+                <div id="inicio" class="seccion">
+
+                    
+                    <div class="barra-acciones">
+
+                        <div class="fila-alertas">
+
+                            <div id="alertaPendientes"></div>
+
+                        </div>
+
+                        <div class="fila-botones">
+
+                            <button id="btnBorrarTodo">
+
+                                🗑️ Borrar todos los relevos
+
+                            </button>
+
+                            <button id="btnCargarEjemplos" onclick="cargarDatosEjemplo()">
+
+                                📋 Cargar datos de ejemplo
+
+                            </button>
+
+                            <input 
+                            type="file" 
+                            id="archivoRespaldo" 
+                            accept=".json" 
+                            style="display:none" 
+                            onchange="recuperarRespaldo(event)"
+                            >
+
+                            <button id="btnExportarCSV">
+
+                                <i class="fa-solid fa-file-excel"></i>
+
+                                    Exportar reportes
+
+                            </button>
+
+                        </div>
+
+                        <div class="fila-estados">
+
+                            <select id="filtroEstado">
+
+                                <option value="Todos">📋 Todos los estados</option>
+
+                                <option value="Pendiente">⏳ Pendiente</option>
+
+                                <option value="Cubierto">✅ Cubierto</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="fila-busquedas">
+
+                            <input type="date" id="filtroFecha" title="Filtrar por fecha">
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="contenedor-relevos">
+
+                        <div class="columna-relevos">
+
+                            <h2 id="hola">
+                                🚨 Relevos de hoy
+                            </h2>
+
+                            <div id="listaHoy"></div>
+
+                        </div>
+
+                        <div class="columna-relevos" id="seccionProximos">
+
+                            <h2 id="hola2">
+                                👀 Próximos relevos
+                            </h2>
+
+                            <div id="listaManana"></div>
+
+                        </div>
+
+                        <div class="columna-relevos">
+
+                            <h2 id="hola3">
+                                📁 Relevos anteriores
+                            </h2>
+
+                            <div id="listaAnteriores"></div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <div id="registro" class="seccion oculto">
+
+                    <form class="form-relevo" id="formRelevo">
+
+                        <h2>🗒️ Registrar nuevo relevo</h2>
+
+                        <label>
+                            Programa
+                        </label>
+
+                        <input list="programas" id="programa" placeholder="Buscar programa..." required>
+
+                        <datalist id="programas">
+                            <option value="Despierta Onda">
+                            <option value="Frecuencia Joven">
+                            <option value="Voces en Red">
+                            <option value="Zona Académica">
+                            <option value="Emprende Ya">
+                            <option value="La Tarde Joven">
+                            <option value="Escenario Cultural">
+                            <option value="Gaming Station">
+                            <option value="Noticias 6 PM">
+                            <option value="Amanecer Musical">
+                            <option value="Actualidad Hoy">
+                            <option value="Concurso de Programación">
+                            <option value="Negocios Hoy">
+                            <option value="Hits del Mediodía">
+                            <option value="Cancha Abierta">
+                            <option value="Conexión Musical">
+                            <option value="Charlas Urbanas">
+                            <option value="Level Up">
+                            <option value="Panorama Nacional">
+                            <option value="Relatos Nocturnos">
+                            <option value="Sonidos Urbanos">
+                            <option value="Código Abierto">
+                            <option value="Mercado Activo">
+                            <option value="Rock y Más">
+                            <option value="Gol y Pasión">
+                            <option value="Literatura Viva">
+                            <option value="Reporte Central">
+                            <option value="En Frecuencia">
+                            <option value="Ruta Matinal">
+                            <option value="La Hora Pop">
+                            <option value="Conectados">
+                            <option value="Ideas que Inspiran">
+                            <option value="Buenos Días Radio">
+                            <option value="Tiempo Deportivo">
+                            <option value="Vibra FM">
+                            <option value="Cultura Hoy">
+                            <option value="Entre Amigos">
+                            <option value="Esports Colombia">
+                            <option value="Café y Noticias">
+                            <option value="Éxitos FM">
+                            <option value="Radar Informativo">
+                            <option value="Innovación Total">
+                            <option value="Tropical FM">
+                            <option value="La Hora Alegre">
+                            <option value="Micrófono Abierto">
+                            <option value="Game Time">
+                            <option value="Resumen del Día">
+                            <option value="Viernes de Éxitos">
+                            <option value="Reggaetón Mix">
+                            <option value="Mundo Creativo">
+                            <option value="Historias Reales">
+                            <option value="Última Hora">
+                            <option value="Universo Musical">
+                        </datalist>
+
+                        <label>
+                            Fecha
+                        </label>
+
+                        <input type="date" id="fecha" required>
+
+                        <label>
+                            Hora de inicio
+                        </label>
+
+                        <input type="time" id="horario" required onchange="calcularHoraFin()">
+
+                        <label>
+                            Hora de fin
+                        </label>
+
+                        <input type="time" id="horario2" required>
+
+                        <label>
+                            Presentador titular
+                        </label>
+
+                        <input list="listaPresentadoresBusqueda" id="titular" placeholder="Buscar presentador..." required >
+
+                        <datalist id="listaPresentadoresBusqueda">
+                            <option value="Andrés Pinto">
+                            <option value="Carlos Gómez">
+                            <option value="Laura Martínez">
+                            <option value="Daniel Rojas">
+                            <option value="Camila Torres">
+                            <option value="Juan Herrera">
+                            <option value="María González">
+                            <option value="Felipe Ramírez">
+                            <option value="Natalia Castro">
+                            <option value="David Rodríguez">
+                            <option value="Juliana Moreno">
+                            <option value="Santiago López">
+                            <option value="Valentina Díaz">
+                            <option value="Miguel Sánchez">
+                            <option value="Paula Vargas">
+                            <option value="Sebastián Ruiz">
+                            <option value="Angie Romero">
+                            <option value="Kevin Morales">
+                            <option value="Diana Acosta">
+                            <option value="Jhonatan Agudelo">
+                            <option value="Yoel Agudelo">
+                            <option value="Mateo Cardona">
+                            <option value="Sara Jiménez">
+                            <option value="Cristian León">
+                            <option value="Andrea Cárdenas">
+                            <option value="Juan Esteban Torres">
+                            <option value="Tatiana Gómez">
+                            <option value="Nicolás Pérez">
+                            <option value="Valeria Herrera">
+                            <option value="Alejandro Muñoz">
+                            <option value="Karen Silva">
+                            <option value="Bryan Álvarez">
+                        </datalist>
+
+                        <label>
+                            Presentador relevo
+                        </label>
+
+                        <input list="listaPresentadoresBusqueda" id="relevo" placeholder="Buscar reemplazo...">
+                        <label>
+                            Estado
+                        </label>
+
+                        <select id="estado" required>
+                            <option value="" selected disabled>
+                                Seleccione un Estado
+                            </option>
+                            <option>Pendiente</option>
+                            <option>Cubierto</option>
+                        </select>
+
+                        <label>
+                            Motivo del reelevo
+                        </label>
+
+                        <input type="Motivo" required id="motivo">
+
+                        <label>
+                            Observaciones
+                        </label>
+
+                        <input type="text" id="observaciones" placeholder="Ej: Avisó a las 6:30 a. m.">
+
+                        <button type="submit">
+                            Guardar relevo
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div id="calendario" class="seccion oculto">
+
+                    <h2 id="hola4">
+                        📆 Parrilla de programación
+                    </h2>
+
+                    <table class="tabla-calendario">
+
+                        <tr>
+                            <th>Hora</th>
+                            <th>Lunes</th>
+                            <th>Martes</th>
+                            <th>Miércoles</th>
+                            <th>Jueves</th>
+                            <th>Viernes</th>
+                            <th>Sábado</th>
+                            <th>Domingo</th>
+                        </tr>
+
+                        <tr>
+                            <td>07:00</td>
+                            <td>Despierta Onda</td>
+                            <td>Amanecer Musical</td>
+                            <td></td>
+                            <td>Ruta Matinal</td>
+                            <td>Café y Noticias</td>
+                            <td>Ruta Matinal</td>
+                            <td>Café y Noticias</td>
+                        </tr>
+
+                        <tr>
+                            <td>08:00</td>
+                            <td>Frecuencia Joven</td>
+                            <td></td>
+                            <td>Sonidos Urbanos</td>
+                            <td>La Hora Pop</td>
+                            <td>Éxitos FM</td>
+                            <td></td>
+                            <td>Café y Noticias</td>
+                        </tr>
+
+                        <tr>
+                            <td>09:00</td>
+                            <td>Voces en Red</td>
+                            <td>Actualidad Hoy</td>
+                            <td></td>
+                            <td>Conectados</td>
+                            <td>Radar Informativo</td>
+                            <td>Voces en Red</td>
+                            <td></td>
+                        </tr>
+
+                        <tr>
+                            <td>10:00</td>
+                            <td>Zona Académica</td>
+                            <td>Concurso de Programación</td>
+                            <td>Código Abierto</td>
+                            <td></td>
+                            <td>Innovación Total</td>
+                            <td></td>
+                            <td>Innovación Total</td>
+                        </tr>
+
+                        <tr>
+                            <td>11:00</td>
+                            <td>Emprende Ya</td>
+                            <td>Negocios Hoy</td>
+                            <td>Mercado Activo</td>
+                            <td>Ideas que Inspiran</td>
+                            <td></td>
+                            <td>Emprende Ya</td>
+                            <td></td>
+                        <tr>
+
+                        <tr>
+                            <td>12:00</td>
+                            <td></td>
+                            <td>Hits del Mediodía</td>
+                            <td>Rock y Más</td>
+                            <td>Buenos Días Radio</td>
+                            <td>Tropical FM</td>
+                            <td>Rock y Más</td>
+                            <td>Reggaetón Mix</td>
+                        </tr>
+
+                        <tr>
+                            <td>13:00</td>
+                            <td></td>
+                            <td>Cancha Abierta</td>
+                            <td>Gol y Pasión</td>
+                            <td>Tiempo Deportivo</td>
+                            <td></td>
+                            <td>Cancha Abierta</td>
+                            <td>Gol y Pasión</td>
+                        </tr>
+
+                        <tr>
+                            <td>14:00</td>
+                            <td>La Tarde Joven</td>
+                            <td>Conexión Musical</td>
+                            <td></td>
+                            <td>Vibra FM</td>
+                            <td>La Hora Alegre</td>
+                            <td>La Tarde Joven</td>
+                            <td></td>
+                        </tr>
+
+                        <tr>
+                            <td>15:00</td>
+                            <td>Escenario Cultural</td>
+                            <td></td>
+                            <td>Literatura Viva</td>
+                            <td>Cultura Hoy</td>
+                            <td></td>
+                            <td>Cultura Hoy</td>
+                            <td>Mundo Creativo</td>
+                        </tr>
+
+                        <tr>
+                            <td>16:00</td>
+                            <td></td>
+                            <td>Charlas Urbanas</td>
+                            <td></td>                                   
+                            <td>Entre Amigos</td>
+                            <td>Micrófono Abierto</td>
+                            <td>Charlas Urbanas</td>
+                            <td>Historias Reales</td>
+                        </tr>
+
+                        <tr>
+                            <td>17:00</td>
+                            <td>Gaming Station</td>                                  
+                            <td>Level Up</td>
+                            <td></td>
+                            <td>Esports Colombia</td>
+                            <td>Game Time</td>
+                            <td>Gaming Station</td>
+                            <td></td>
+                        </tr>
+
+                        <tr>
+                            <td>18:00</td>
+                            <td>Noticias 6 PM</td>
+                            <td>Panorama Nacional</td>
+                            <td>Reporte Central</td>
+                            <td></td>
+                            <td>Resumen del Día</td>
+                            <td></td>
+                            <td>Última Hora</td>
+                        </tr>
+
+                        <tr>
+                            <td>19:00</td>
+                            <td></td>
+                            <td>Relatos Nocturnos</td>
+                            <td>En Frecuencia</td>
+                            <td></td>
+                            <td>Viernes de Éxitos</td>
+                            <td>En Frecuencia</td>
+                            <td>Universo Musical</td>
+                        </tr>
+
+                    </table>
+
+
+                </div>
+
+                <div id="presentadores" class="seccion oculto">
+
+                    <div class="encabezado-administracion">
+
+                        <h2 id="hola5">
+
+                            🎙️ Presentadores
+
+                        </h2>
+
+                        <button type="button" id="btnModoAdministracion" onclick="alternarAdministracion()">
+
+                            ⚙️ Administrar presentadores
+
+                        </button>
+
+                    </div>
+
+                    <div class="filtros-presentadores">
+
+                        <input type="text" id="filtroPresentador" placeholder="🔎 Buscar presentador...">
+
+                        <input type="text" id="filtroPrograma" placeholder="📻 Buscar programa...">
+
+                    </div>
+
+                    <div class="administrar-presentadores oculto" id="panelAdministracion">
+
+                        <h3>
+                            ➕ Agregar presentador
+                        </h3>
+
+                        <div class="controles-administracion">
+
+                            <input type="text" id="nuevoPresentador" placeholder="Nombre del nuevo presentador...">
+
+                            <button type="button" id="btnAgregarPresentador" onclick="agregarPresentador()">
+
+                                Agregar presentador
+
+                            </button>
+
+                        </div>
+
+                        <h3>📻 Administrar programas</h3>
+
+                        <div class="controles-administracion">
+
+                            <select id="presentadorPrograma">
+                                <option value="">Seleccionar presentador...</option>
+                            </select>
+
+                            <input type="text" id="nuevoPrograma" placeholder="Nombre del nuevo programa...">
+
+                            <button type="button" id="btnAgregarPrograma" onclick="agregarPrograma()">
+                                Agregar programa
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div id="listaPresentadores"></div>
+
+                </div>
+
+
+
+
+                <div id="estadisticas" class="seccion oculto">
+
+                    <h2 id="h2estadisticas">
+                        📊 Estadísticas Generales
+                    </h2>
+
+                    <div class="tarjeta-estadistica">
+
+                        <h3 id="hola6">
+
+                            ⚖️ Equidad de relevos
+
+                        </h3>
+
+                        <p>
+
+                            Presentadores con menos relevos asignados:
+
+                        </p>
+
+                        <div id="listaEquidad"></div>
+
+                    </div>
+
+                    <div class="estadisticas-grid">
+
+                        <div class="stat-card">
+
+                            <div class="stat-icon">📋</div>
+                            <div class="stat-title">Total relevos</div>
+                            <div class="stat-number" id="totalRelevos">0</div>
+
+                        </div>
+
+                        <div class="stat-card">
+
+                            <div class="stat-icon">✅</div>
+                            <div class="stat-title">Cubiertos</div>
+                            <div class="stat-number" id="totalCubiertos">0</div>
+
+                        </div>
+
+                        <div class="stat-card">
+
+                            <div class="stat-icon">⏳</div>
+                            <div class="stat-title">Pendientes</div>
+                            <div class="stat-number" id="totalPendientes">0</div>
+
+                        </div>
+
+                        <div class="stat-card">
+
+                            <div class="stat-icon">🎙️</div>
+                            <div class="stat-title">Presentadores</div>
+                            <div class="stat-number" id="totalPresentadores">0</div>
+
+                        </div>
+
+                        <div class="stat-card stat-card-activo">
+
+                            <div class="stat-icon">🏆</div>
+                            <div class="stat-title">Más activo</div>
+                            <div class="stat-winner" id="presentadorActivo">Ninguno</div>
+
+                        </div>
+
+                        <div class="progreso-container">
+
+                            <h3>
+
+                                📈 Nivel de cobertura
+
+                            </h3>
+
+                            <div class="barra-progreso">
+
+                            <div id="progresoCubiertos" class="progreso"></div>
+
+                            </div>
+
+                            <p id="textoProgreso">
+                                0%
+                            </p>
+
+                        </div>
+
+                        <div class="stat-card">
+
+                            <h3>
+
+                                ⏱️ Horas por presentador
+                        
+                            </h3>
+
+                            <div id="listaHorasPresentadores"></div>
+
+                        </div>
+
+                        <div class="stat-card">
+
+                            <h3>
+
+                                📅 Resumen mensual
+                        
+                            </h3>
+
+                            <div id="listaResumenMensual"></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div id="reportes" class="seccion oculto">
+
+                    <h2 id="hola7">
+
+                        📄 Reportes de Onda Viva
+
+                    </h2>
+
+                    <p>
+                        Genera un informe PDF con toda la información
+                        de las estadísticas de la bitácora.
+                    </p>
+
+                    <div class="tarjeta-estadistica">
+
+                        <h3>
+
+                            📊 Informe general de estadísticas
+
+                        </h3>
+
+                        <p>
+                            El documento incluirá los relevos, estados,
+                            presentadores, cobertura, horas, resumen mensual
+                            y equidad.
+                        </p>
+
+                        <button type="button" id="btnGenerarPDF" onclick="generarPDF()">
+
+                            <i class="fa-solid fa-file-pdf"></i>
+
+                                Generar PDF
+
+                        </button>
+
+                    </div>
+
+                </div>  
+
+                <div id="configuracion" class="seccion oculto">
+
+                    <h2>
+
+                        ⚙️ Configuración de Onda Viva
+
+                    </h2>
+
+                    <p>
+
+                        Personaliza y administra el funcionamiento de tu bitácora.
+
+                    </p>
+
+                    <div class="configuracion-grid">
+
+                        <div class="configuracion-card">
+
+                                <i class="fa-solid fa-palette"></i>
+
+                                <h3>
+
+                                    Apariencia
+
+                                </h3>
+
+                                <p>
+
+                                    Personaliza los colores y el aspecto de la aplicación.
+
+                                </p>
+
+                                <button onclick="abrirConfiguracion('apariencia')">
+
+                                    Configurar
+
+                                </button>
+                        </div>
+
+                        <div class="configuracion-card">
+
+                            <i class="fa-solid fa-bell"></i>
+
+                            <h3>
+
+                                Notificaciones
+
+                            </h3>
+
+                            <p>
+
+                                Administra las alertas y avisos de los relevos.
+
+                            </p>
+
+                            <button onclick="abrirConfiguracion('notificaciones')">
+
+                                Configurar
+
+                            </button>
+
+                        </div>
+
+                        <div class="configuracion-card">
+
+                            <i class="fa-solid fa-clock"></i>
+
+                            <h3>
+
+                                Preferencias de relevos
+                                
+                            </h3>
+
+                            <p>
+
+                                Personaliza horarios, duración y organización.
+
+                            </p>
+
+                            <button onclick="abrirConfiguracion('preferencias')">
+
+                                Configurar
+
+                            </button>
+
+                        </div>
+
+                        <div class="configuracion-card">
+
+                            <i class="fa-solid fa-database"></i>
+
+                            <h3>
+
+                                Administración de datos
+
+                            </h3>
+
+                            <p>
+
+                                Gestiona respaldos y los datos de la bitácora.
+
+                            </p>
+
+                            <button onclick="abrirConfiguracion('datos')">
+
+                                Configurar
+
+                            </button>
+
+                        </div>
+
+                        <div class="configuracion-card">
+
+                            <i class="fa-solid fa-circle-info"></i>
+
+                            <h3>
+
+                                Información del sistema
+
+                            </h3>
+
+                            <p>
+
+                                Consulta los detalles y la versión de Onda Viva.
+                                
+                            </p>
+
+                            <button onclick="abrirConfiguracion('informacion')">
+
+                                Configurar
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div id="panelConfiguracion"></div>
+
+                </div>
+
+
+            </main>
+
+        </div>
+
+    </div>
+
+
+    <div id="modalRelevo" class="modal oculto">
+
+        <div class="modal-contenido">
+
+            <h2>
+                Asignar reemplazo
+            </h2>
+
+            <input type="text" id="nombreReemplazo" placeholder="Nombre del reemplazo">
+
+            <div class="botones-modal">
+
+                <button id="cancelarModal">
+                    Cancelar
+                </button>
+
+                <button id="guardarModal">
+                    Guardar
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/exceljs/dist/exceljs.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
