@@ -2450,7 +2450,7 @@ preferencias: `
     <span id="ultimaConsultaSistema">--</span>
 </div>
 
-        <p>© 2026 Zona Viva</p>
+        <p>© 2026 Onda Viva</p>
     </div>
 `,
 
